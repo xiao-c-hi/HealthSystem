@@ -1,0 +1,189 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DailyNutrientStandardsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.DailyNutrientStandards">
+        select * from `daily_nutrient_standards`
+        <where>
+            <if test="date != null"> and `date` like concat('%', #{date}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectByCondition" resultType="com.example.entity.DailyNutrientStandards">
+        select * from `daily_nutrient_standards`
+        <where>
+            <if test="ageRange != null and ageRange != ''">
+                and `age_range` = #{ageRange}
+            </if>
+            <if test="gender != null">
+                and `gender` = #{gender}
+            </if>
+            <if test="weight != null">
+                and `weight` = #{weight}
+            </if>
+            <if test="height != null">
+                and `height` = #{height}
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectByCondition2" resultType="com.example.entity.DailyNutrientStandards">
+        select * from `daily_nutrient_standards`
+        <where>
+            <if test="ageRange != null and ageRange != ''">
+                and `age_range` = #{ageRange}
+            </if>
+            <if test="gender != null">
+                and `gender` = #{gender}
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `daily_nutrient_standards`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.DailyNutrientStandards" useGeneratedKeys="true">
+        insert into `daily_nutrient_standards`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="date != null">date,</if>
+            <if test="ageRange != null">age_range,</if>
+            <if test="gender != null">gender,</if>
+            <if test="weight != null">weight,</if>
+            <if test="height != null">height,</if>
+            <if test="energy != null">energy,</if>
+            <if test="protein != null">protein,</if>
+            <if test="vitaminA != null">vitamin_a,</if>
+            <if test="vitaminD != null">vitamin_d,</if>
+            <if test="vitaminE != null">vitamin_e,</if>
+            <if test="vitaminC != null">vitamin_c,</if>
+            <if test="folicAcid != null">folic_acid,</if>
+            <if test="niacin != null">niacin,</if>
+            <if test="vitaminB1 != null">vitamin_b1,</if>
+            <if test="vitaminB2 != null">vitamin_b2,</if>
+            <if test="vitaminB12 != null">vitamin_b12,</if>
+            <if test="calcium != null">calcium,</if>
+            <if test="phosphorus != null">phosphorus,</if>
+            <if test="iodine != null">iodine,</if>
+            <if test="iron != null">iron,</if>
+            <if test="magnesium != null">magnesium,</if>
+            <if test="zinc != null">zinc,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="date != null">#{date},</if>
+            <if test="ageRange != null">#{ageRange},</if>
+            <if test="gender != null">#{gender},</if>
+            <if test="weight != null">#{weight},</if>
+            <if test="height != null">#{height},</if>
+            <if test="energy != null">#{energy},</if>
+            <if test="protein != null">#{protein},</if>
+            <if test="vitaminA != null">#{vitaminA},</if>
+            <if test="vitaminD != null">#{vitaminD},</if>
+            <if test="vitaminE != null">#{vitaminE},</if>
+            <if test="vitaminC != null">#{vitaminC},</if>
+            <if test="folicAcid != null">#{folicAcid},</if>
+            <if test="niacin != null">#{niacin},</if>
+            <if test="vitaminB1 != null">#{vitaminB1},</if>
+            <if test="vitaminB2 != null">#{vitaminB2},</if>
+            <if test="vitaminB12 != null">#{vitaminB12},</if>
+            <if test="calcium != null">#{calcium},</if>
+            <if test="phosphorus != null">#{phosphorus},</if>
+            <if test="iodine != null">#{iodine},</if>
+            <if test="iron != null">#{iron},</if>
+            <if test="magnesium != null">#{magnesium},</if>
+            <if test="zinc != null">#{zinc},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.DailyNutrientStandards">
+        update `daily_nutrient_standards`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="date != null">
+                date = #{date},
+            </if>
+            <if test="ageRange != null">
+                age_range = #{ageRange},
+            </if>
+            <if test="gender != null">
+                gender = #{gender},
+            </if>
+            <if test="weight != null">
+                weight = #{weight},
+            </if>
+            <if test="height != null">
+                height = #{height},
+            </if>
+            <if test="energy != null">
+                energy = #{energy},
+            </if>
+            <if test="protein != null">
+                protein = #{protein},
+            </if>
+            <if test="vitaminA != null">
+                vitamin_a = #{vitaminA},
+            </if>
+            <if test="vitaminD != null">
+                vitamin_d = #{vitaminD},
+            </if>
+            <if test="vitaminE != null">
+                vitamin_e = #{vitaminE},
+            </if>
+            <if test="vitaminC != null">
+                vitamin_c = #{vitaminC},
+            </if>
+            <if test="folicAcid != null">
+                folic_acid = #{folicAcid},
+            </if>
+            <if test="niacin != null">
+                niacin = #{niacin},
+            </if>
+            <if test="vitaminB1 != null">
+                vitamin_b1 = #{vitaminB1},
+            </if>
+            <if test="vitaminB2 != null">
+                vitamin_b2 = #{vitaminB2},
+            </if>
+            <if test="vitaminB12 != null">
+                vitamin_b12 = #{vitaminB12},
+            </if>
+            <if test="calcium != null">
+                calcium = #{calcium},
+            </if>
+            <if test="phosphorus != null">
+                phosphorus = #{phosphorus},
+            </if>
+            <if test="iodine != null">
+                iodine = #{iodine},
+            </if>
+            <if test="iron != null">
+                iron = #{iron},
+            </if>
+            <if test="magnesium != null">
+                magnesium = #{magnesium},
+            </if>
+            <if test="zinc != null">
+                zinc = #{zinc},
+            </if>
+        </set>
+        where id = #{id}
+
+    </update>
+
+</mapper>

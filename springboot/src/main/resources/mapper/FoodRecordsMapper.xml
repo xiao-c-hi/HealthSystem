@@ -1,0 +1,92 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.FoodRecordsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.FoodRecords">
+        select food_records.*, user.name as userName from `food_records`
+        left join user on food_records.user_id = user.id
+        <where>
+            <if test="date != null"> and food_records.`date` like concat('%', #{date}, '%')</if>
+            <if test="userId != null"> and food_records.`user_id`=  #{userId}</if>
+        </where>
+        order by food_records.id desc
+    </select>
+
+    <select id="getDailyNutritionSummary" resultType="com.example.entity.NutritionSummary">
+        SELECT
+            fr.date AS date,
+            SUM(er.calorie) AS totalCalorie,
+            SUM(er.protein) AS totalProtein,
+            SUM(er.fat) AS totalFat,
+            SUM(er.carbohydrate) AS totalCarbohydrate,
+            SUM(er.vitamin_a) AS totalVitaminA,
+            SUM(er.vitamin_b1) AS totalVitaminB1,
+            SUM(er.vitamin_b2) AS totalVitaminB2,
+            SUM(er.niacin) AS totalNiacin,
+            SUM(er.vitamin_c) AS totalVitaminC,
+            SUM(er.calcium) AS totalCalcium,
+            SUM(er.iron) AS totalIron
+        FROM food_records fr
+                 INNER JOIN eating_records er
+                            ON fr.food_name = er.foods_name
+        WHERE fr.user_id = #{userId}
+          AND fr.date = #{date}
+        GROUP BY fr.date
+    </select>
+
+    <delete id="deleteById">
+        delete from `food_records`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.FoodRecords" useGeneratedKeys="true">
+        insert into `food_records`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="foodName != null">food_name,</if>
+            <if test="mealType != null">meal_type,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="date != null">date,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="foodName != null">#{foodName},</if>
+            <if test="mealType != null">#{mealType},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="date != null">#{date},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.FoodRecords">
+        update `food_records`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="foodName != null">
+                food_name = #{foodName},
+            </if>
+            <if test="mealType != null">
+                meal_type = #{mealType},
+            </if>
+            <if test="imageUrl != null">
+                image_url = #{imageUrl},
+            </if>
+            <if test="date != null">
+                date = #{date},
+            </if>
+        </set>
+        where id = #{id}
+
+
+    </update>
+
+</mapper>

@@ -1,0 +1,109 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.BodyRecordsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.BodyRecords">
+        select body_records.*, user.name as userName from `body_records`
+        left join user on body_records.user_id = user.id
+        <where>
+            <if test="recordDate != null"> and body_records.`record_date` like concat('%', #{recordDate}, '%')</if>
+            <if test="userId != null"> and body_records.`user_id`=  #{userId}</if>
+        </where>
+        order by body_records.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `body_records`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.BodyRecords" useGeneratedKeys="true">
+        insert into `body_records`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="height != null">height,</if>
+            <if test="weight != null">weight,</if>
+            <if test="bodyWater != null">body_water,</if>
+            <if test="protein != null">protein,</if>
+            <if test="fat != null">fat,</if>
+            <if test="muscle != null">muscle,</if>
+            <if test="basalMetabolism != null">basal_metabolism,</if>
+            <if test="visceralFat != null">visceral_fat,</if>
+            <if test="recordDate != null">record_date,</if>
+            <if test="derivedData != null">derived_data,</if>
+            <if test="BMI != null">BMI,</if>
+            <if test="bodyScore != null">body_score,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="height != null">#{height},</if>
+            <if test="weight != null">#{weight},</if>
+            <if test="bodyWater != null">#{bodyWater},</if>
+            <if test="protein != null">#{protein},</if>
+            <if test="fat != null">#{fat},</if>
+            <if test="muscle != null">#{muscle},</if>
+            <if test="basalMetabolism != null">#{basalMetabolism},</if>
+            <if test="visceralFat != null">#{visceralFat},</if>
+            <if test="recordDate != null">#{recordDate},</if>
+            <if test="derivedData != null">#{derivedData},</if>
+            <if test="BMI != null">#{BMI},</if>
+            <if test="bodyScore != null">#{bodyScore},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.BodyRecords">
+        update `body_records`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="height != null">
+                height = #{height},
+            </if>
+            <if test="weight != null">
+                weight = #{weight},
+            </if>
+            <if test="bodyWater != null">
+                body_water = #{bodyWater},
+            </if>
+            <if test="protein != null">
+                protein = #{protein},
+            </if>
+            <if test="fat != null">
+                fat = #{fat},
+            </if>
+            <if test="muscle != null">
+                muscle = #{muscle},
+            </if>
+            <if test="basalMetabolism != null">
+                basal_metabolism = #{basalMetabolism},
+            </if>
+            <if test="visceralFat != null">
+                visceral_fat = #{visceralFat},
+            </if>
+            <if test="recordDate != null">
+                record_date = #{recordDate},
+            </if>
+            <if test="derivedData != null">
+                derived_data = #{derivedData},
+            </if>
+            <if test="BMI != null">
+                BMI = #{BMI},
+            </if>
+            <if test="bodyScore != null">
+                body_score = #{bodyScore},
+            </if>
+        </set>
+        where id = #{id}
+
+    </update>
+
+</mapper>

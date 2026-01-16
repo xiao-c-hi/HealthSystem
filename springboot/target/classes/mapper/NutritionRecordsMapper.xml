@@ -1,0 +1,164 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.NutritionRecordsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.NutritionRecords">
+        select nutrition_records.*, user.name as userName from `nutrition_records`
+        left join user on nutrition_records.user_id = user.id
+        <where>
+            <if test="date != null"> and nutrition_records.`date` like concat('%', #{date}, '%')</if>
+
+        </where>
+        order by nutrition_records.id desc
+    </select>
+
+    <select id="selectByNutrientName" resultType="com.example.entity.NutritionRecords">
+        select nutrition_records.*, user.name as userName from `nutrition_records`
+                                                                   left join user on nutrition_records.user_id = user.id
+        where nutrition_records.nutrient_name = #{nutrientName}
+        order by nutrition_records.id desc
+    </select>
+
+    <select id="selectByFunctionGoal" resultType="com.example.entity.NutritionRecords">
+        select nutrition_records.*, user.name as userName from `nutrition_records`
+        left join user on nutrition_records.user_id = user.id
+        <where>
+            <choose>
+                <when test="functionGoal == '皮肤管理'">
+                    and nutrition_records.skin_management = true
+                </when>
+                <when test="functionGoal == '身材管理'">
+                    and nutrition_records.body_shape_management = true
+                </when>
+                <when test="functionGoal == '精力/疲劳'">
+                    and nutrition_records.energy_fatigue = true
+                </when>
+                <when test="functionGoal == '睡眠'">
+                    and nutrition_records.sleep_quality = true
+                </when>
+                <when test="functionGoal == '免疫力'">
+                    and nutrition_records.immunity = true
+                </when>
+                <when test="functionGoal == '胃肠道功能'">
+                    and nutrition_records.gastrointestinal_function = true
+                </when>
+                <when test="functionGoal == '脑力/注意力'">
+                    and nutrition_records.brain_attention = true
+                </when>
+                <when test="functionGoal == '情绪/压力'">
+                    and nutrition_records.emotion_stress = true
+                </when>
+                <when test="functionGoal == '眼睛/视力'">
+                    and nutrition_records.eye_vision = true
+                </when>
+                <when test="functionGoal == '运动恢复'">
+                    and nutrition_records.exercise_recovery = true
+                </when>
+                <when test="functionGoal == '骨骼关节'">
+                    and nutrition_records.bone_joint = true
+                </when>
+            </choose>
+        </where>
+        order by nutrition_records.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `nutrition_records`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.NutritionRecords" useGeneratedKeys="true">
+        insert into `nutrition_records`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="nutrientName != null">nutrient_name,</if>
+            <if test="skinManagement != null">skin_management,</if>
+            <if test="bodyShapeManagement != null">body_shape_management,</if>
+            <if test="energyFatigue != null">energy_fatigue,</if>
+            <if test="sleepQuality != null">sleep_quality,</if>
+            <if test="immunity != null">immunity,</if>
+            <if test="gastrointestinalFunction != null">gastrointestinal_function,</if>
+            <if test="brainAttention != null">brain_attention,</if>
+            <if test="emotionStress != null">emotion_stress,</if>
+            <if test="eyeVision != null">eye_vision,</if>
+            <if test="exerciseRecovery != null">exercise_recovery,</if>
+            <if test="boneJoint != null">bone_joint,</if>
+            <if test="date != null">date,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="nutrientName != null">#{nutrientName},</if>
+            <if test="skinManagement != null">#{skinManagement},</if>
+            <if test="bodyShapeManagement != null">#{bodyShapeManagement},</if>
+            <if test="energyFatigue != null">#{energyFatigue},</if>
+            <if test="sleepQuality != null">#{sleepQuality},</if>
+            <if test="immunity != null">#{immunity},</if>
+            <if test="gastrointestinalFunction != null">#{gastrointestinalFunction},</if>
+            <if test="brainAttention != null">#{brainAttention},</if>
+            <if test="emotionStress != null">#{emotionStress},</if>
+            <if test="eyeVision != null">#{eyeVision},</if>
+            <if test="exerciseRecovery != null">#{exerciseRecovery},</if>
+            <if test="boneJoint != null">#{boneJoint},</if>
+            <if test="date != null">#{date},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.NutritionRecords">
+        update `nutrition_records`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="nutrientName != null">
+                nutrient_name = #{nutrientName},
+            </if>
+            <if test="skinManagement != null">
+                skin_management = #{skinManagement},
+            </if>
+            <if test="bodyShapeManagement != null">
+                body_shape_management = #{bodyShapeManagement},
+            </if>
+            <if test="energyFatigue != null">
+                energy_fatigue = #{energyFatigue},
+            </if>
+            <if test="sleepQuality != null">
+                sleep_quality = #{sleepQuality},
+            </if>
+            <if test="immunity != null">
+                immunity = #{immunity},
+            </if>
+            <if test="gastrointestinalFunction != null">
+                gastrointestinal_function = #{gastrointestinalFunction},
+            </if>
+            <if test="brainAttention != null">
+                brain_attention = #{brainAttention},
+            </if>
+            <if test="emotionStress != null">
+                emotion_stress = #{emotionStress},
+            </if>
+            <if test="eyeVision != null">
+                eye_vision = #{eyeVision},
+            </if>
+            <if test="exerciseRecovery != null">
+                exercise_recovery = #{exerciseRecovery},
+            </if>
+            <if test="boneJoint != null">
+                bone_joint = #{boneJoint},
+            </if>
+            <if test="date != null">
+                date = #{date},
+            </if>
+        </set>
+        where id = #{id}
+
+    </update>
+
+</mapper>

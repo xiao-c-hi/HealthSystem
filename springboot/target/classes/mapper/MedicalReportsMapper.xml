@@ -1,0 +1,58 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.MedicalReportsMapper">
+
+
+    <select id="selectAll" resultType="com.example.entity.MedicalReports">
+        select medical_reports.*, user.name as userName from `medical_reports`
+        left join user on medical_reports.user_id = user.id
+        <where>
+            <if test="date != null"> and medical_reports.`date` like concat('%', #{date}, '%')</if>
+            <if test="userId != null"> and medical_reports.user_id = #{userId}</if>
+        </where>
+        order by medical_reports.id desc
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM `medical_reports`
+        WHERE id = #{id, jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.MedicalReports" useGeneratedKeys="true">
+        INSERT INTO `medical_reports`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="fileName != null">file_name,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="date != null">date,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId, jdbcType=INTEGER},</if>
+            <if test="fileName != null">#{fileName, jdbcType=VARCHAR},</if>
+            <if test="filePath != null">#{filePath, jdbcType=VARCHAR},</if>
+            <if test="date != null">#{date, jdbcType=DATE},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.MedicalReports">
+        UPDATE `medical_reports`
+        <set>
+            <if test="userId != null">
+                user_id = #{userId, jdbcType=INTEGER},
+            </if>
+            <if test="fileName != null">
+                file_name = #{fileName, jdbcType=VARCHAR},
+            </if>
+            <if test="filePath != null">
+                file_path = #{filePath, jdbcType=VARCHAR},
+            </if>
+            <if test="date != null">
+                date = #{date, jdbcType=DATE},
+            </if>
+        </set>
+        WHERE id = #{id, jdbcType=INTEGER}
+    </update>
+
+</mapper>

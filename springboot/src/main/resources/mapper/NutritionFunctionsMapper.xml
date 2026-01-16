@@ -1,0 +1,79 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.NutritionFunctionsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.NutritionFunctions">
+        select nutrition_functions.*, user.name as userName from `nutrition_functions`
+        left join user on nutrition_functions.user_id = user.id
+        <where>
+            <if test="date != null"> and nutrition_functions.`date` like concat('%', #{date}, '%')</if>
+            <if test="userId != null"> and nutrition_functions.`user_id`=  #{userId}</if>
+
+        </where>
+        order by nutrition_functions.id desc
+    </select>
+
+    <select id="selectByNutrientName" resultType="com.example.entity.NutritionFunctions">
+        select nutrition_functions.*, user.name as userName from `nutrition_functions`
+                                                                   left join user on nutrition_functions.user_id = user.id
+        where nutrition_functions.nutrient_name = #{nutrientName}
+        order by nutrition_functions.id desc
+    </select>
+
+    <select id="selectByFunctionDescription" resultType="com.example.entity.NutritionFunctions">
+        select nutrition_functions.*, user.name as userName from `nutrition_functions`
+                                                                     left join user on nutrition_functions.user_id = user.id
+        where nutrition_functions.function_description like concat('%', #{functionDescription}, '%')
+        order by nutrition_functions.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `nutrition_functions`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.NutritionFunctions" useGeneratedKeys="true">
+        insert into `nutrition_functions`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="nutrientName != null">nutrient_name,</if>
+            <if test="functionDescription != null">function_description,</if>
+            <if test="date != null">date,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="nutrientName != null">#{nutrientName},</if>
+            <if test="functionDescription != null">#{functionDescription},</if>
+            <if test="date != null">#{date},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.NutritionFunctions">
+        update `nutrition_functions`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="nutrientName != null">
+                nutrient_name = #{nutrientName},
+            </if>
+            <if test="functionDescription != null">
+                function_description = #{functionDescription},
+            </if>
+            <if test="date != null">
+                date = #{date},
+            </if>
+        </set>
+        where id = #{id}
+
+    </update>
+
+</mapper>
